@@ -1,15 +1,13 @@
-# Configuración de publicación
+# Configuración de publicación de REMOTE X
 
-En el repositorio privado `jackfrost150223-source/REMOTE-X`, abre Settings → Secrets and variables → Actions → New repository secret.
+La compilación y la firma Android se preparan automáticamente desde el workflow del repositorio privado.
 
-Crear estos secretos:
+Solo queda una autorización para publicar el APK en este repositorio público:
 
-- `REMOTE_X_DISTRIBUTION_TOKEN`: fine-grained personal access token con acceso únicamente al repositorio público `REMOTE-X-distribution` y permiso Contents: Read and write.
-- `ANDROID_KEYSTORE_BASE64`: contenido del keystore de firma codificado en Base64.
-- `ANDROID_KEYSTORE_PASSWORD`: contraseña del keystore.
-- `ANDROID_KEY_ALIAS`: alias de la clave.
-- `ANDROID_KEY_PASSWORD`: contraseña de la clave.
+1. En el repositorio privado `jackfrost150223-source/REMOTE-X`, abre **Settings → Secrets and variables → Actions**.
+2. Crea un único secreto llamado `REMOTE_X_DISTRIBUTION_TOKEN`.
+3. El token debe tener acceso al repositorio `REMOTE-X-distribution` y permiso **Contents: Read and write**.
 
-No publiques el keystore ni sus contraseñas en el repositorio ni en el chat. Conserva una copia segura: perder la clave impide actualizar las instalaciones existentes con una APK firmada por otra clave.
+No hace falta cargar keystores ni contraseñas de firma. El workflow crea una clave de firma la primera vez y la conserva como un asset de una release privada del repositorio de código. No borres la release privada `remote-x-signing-key`: se necesita para que las futuras APK actualicen las instalaciones existentes.
 
-Cuando falten secretos, el workflow seguirá generando el artefacto de prueba debug de 14 días, pero no publicará una versión distribuible.
+Si el secreto de publicación todavía no está configurado, el workflow igualmente compila y entrega la APK firmada como artefacto de GitHub Actions, pero no la copia al repositorio público ni activa el aviso de actualización.
