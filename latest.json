@@ -1,0 +1,10 @@
+{
+  "appId": "com.remotex.app",
+  "appName": "REMOTE X",
+  "versionCode": 0,
+  "versionName": "0.0.0",
+  "enabled": false,
+  "apkUrl": "",
+  "releaseNotes": "Aún no hay una versión firmada publicada.",
+  "minimumVersionCode": 0
+}
